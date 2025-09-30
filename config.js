@@ -28,29 +28,29 @@ const config = {
     // 书签分类配置
     bookmarkCategories: [
         {
-            id: 'social',
-            name: '社交媒体',
-            icon: '💬',
+            id: 'tools',
+            name: '实用工具',
+            icon: '🔧',
             bookmarks: [
                 {
-                    name: 'YouTube',
-                    url: 'https://www.youtube.com',
-                    icon: 'https://cdn-icons-png.flaticon.com/512/1384/1384060.png'
+                    name: 'ChatGPT',
+                    url: 'https://chat.openai.com',
+                    icon: 'https://cdn.oaistatic.com/assets/favicon-o20kmmos.svg'
                 },
                 {
-                    name: 'X',
-                    url: 'https://X.com',
-                    icon: 'https://cdn-icons-png.flaticon.com/512/5968/5968830.png'
+                    name: 'Gemini',
+                    url: 'https://gemini.google.com',
+                    icon: 'https://img.icons8.com/?size=512&id=mrNoLXFmvXDX&format=png'
                 },
                 {
-                    name: 'Reddit',
-                    url: 'https://www.reddit.com',
-                    icon: 'https://cdn-icons-png.flaticon.com/512/15707/15707772.png'
+                    name: 'GitHub下载',
+                    url: 'https://github.808680.xyz/',
+                    icon: 'https://cdn-icons-png.flaticon.com/512/3502/3502477.png'
                 },
                 {
-                    name: 'Bilibili',
-                    url: 'https://www.bilibili.com',
-                    icon: 'https://www.bilibili.com/favicon.ico'
+                    name: '身份证水印',
+                    url: 'https://sfz.808680.xyz/',
+                    icon: 'https://cdn-icons-png.flaticon.com/512/4855/4855034.png'
                 }
             ]
         },
@@ -116,24 +116,29 @@ const config = {
             ]
         },
         {
-            id: 'tools',
-            name: '实用工具',
-            icon: '🔧',
+            id: 'social',
+            name: '社交媒体',
+            icon: '💬',
             bookmarks: [
                 {
-                    name: 'ChatGPT',
-                    url: 'https://chat.openai.com',
-                    icon: 'https://cdn.oaistatic.com/assets/favicon-o20kmmos.svg'
+                    name: 'YouTube',
+                    url: 'https://www.youtube.com',
+                    icon: 'https://cdn-icons-png.flaticon.com/512/1384/1384060.png'
                 },
                 {
-                    name: 'GitHub下载',
-                    url: 'https://github.808680.xyz/',
-                    icon: 'https://cdn-icons-png.flaticon.com/512/3502/3502477.png'
+                    name: 'X',
+                    url: 'https://X.com',
+                    icon: 'https://cdn-icons-png.flaticon.com/512/5968/5968830.png'
                 },
                 {
-                    name: '身份证水印',
-                    url: 'https://sfz.808680.xyz/',
-                    icon: 'https://cdn-icons-png.flaticon.com/512/4855/4855034.png'
+                    name: 'Reddit',
+                    url: 'https://www.reddit.com',
+                    icon: 'https://cdn-icons-png.flaticon.com/512/15707/15707772.png'
+                },
+                {
+                    name: 'Bilibili',
+                    url: 'https://www.bilibili.com',
+                    icon: 'https://www.bilibili.com/favicon.ico'
                 }
             ]
         },
