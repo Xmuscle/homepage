@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的主页</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+</head>
+<body>
+    <div class="background">
+        <div class="gradient-blob blob1"></div>
+        <div class="gradient-blob blob2"></div>
+        <div class="gradient-blob blob3"></div>
+    </div>
+
+    <div class="container">
+        <!-- 搜索区域 -->
+        <div class="search-section glass-card">
+            <h1 class="title">搜索</h1>
+            
+            <!-- 搜索引擎选择 -->
+            <div class="search-engine-tabs">
+                <button class="tab-btn active" data-engine="google">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/>
+                    </svg>
+                    <span>Google</span>
+                </button>
+                <button class="tab-btn" data-engine="bing">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M5 3v18l5-3v-7l6 8.5 7-4.5V3H5z"/>
+                    </svg>
+                    <span>Bing</span>
+                </button>
+                <button class="tab-btn" data-engine="baidu">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M7.5 10.5c1.38 0 2.5-1.12 2.5-2.5S8.88 5.5 7.5 5.5 5 6.62 5 8s1.12 2.5 2.5 2.5zm9 0c1.38 0 2.5-1.12 2.5-2.5S17.88 5.5 16.5 5.5 14 6.62 14 8s1.12 2.5 2.5 2.5zm-4.5 3c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm-6 1c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <span>百度</span>
+                </button>
+            </div>
+
+            <!-- 搜索输入框 -->
+            <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="输入搜索内容..." autocomplete="off">
+                <button class="search-btn" id="searchBtn">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 搜索建议 -->
+            <div class="suggestions" id="suggestions"></div>
+        </div>
+
+        <!-- 常用网址 -->
+        <div class="bookmarks-section">
+            <h2 class="section-title">常用网址</h2>
+            <div class="bookmarks-grid" id="bookmarksGrid">
+                <!-- 社交媒体 -->
+                <div class="bookmark-card glass-card" data-url="https://www.youtube.com">
+                    <img src="https://www.youtube.com/favicon.ico" alt="YouTube" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>🎬</text></svg>'">
+                    <span class="bookmark-name">YouTube</span>
+                </div>
+                <div class="bookmark-card glass-card" data-url="https://twitter.com">
+                    <img src="https://twitter.com/favicon.ico" alt="Twitter" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>🐦</text></svg>'">
+                    <span class="bookmark-name">Twitter</span>
+                </div>
+                <div class="bookmark-card glass-card" data-url="https://www.reddit.com">
+                    <img src="https://www.reddit.com/favicon.ico" alt="Reddit" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📱</text></svg>'">
+                    <span class="bookmark-name">Reddit</span>
+                </div>
+                <div class="bookmark-card glass-card" data-url="https://www.instagram.com">
+                    <img src="https://www.instagram.com/favicon.ico" alt="Instagram" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📷</text></svg>'">
+                    <span class="bookmark-name">Instagram</span>
+                </div>
+
+                <!-- 开发工具 -->
+                <div class="bookmark-card glass-card" data-url="https://github.com">
+                    <img src="https://github.com/favicon.ico" alt="GitHub" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>💻</text></svg>'">
+                    <span class="bookmark-name">GitHub</span>
+                </div>
+                <div class="bookmark-card glass-card" data-url="https://stackoverflow.com">
+                    <img src="https://stackoverflow.com/favicon.ico" alt="Stack Overflow" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>💡</text></svg>'">
+                    <span class="bookmark-name">Stack Overflow</span>
+                </div>
+                <div class="bookmark-card glass-card" data-url="https://developer.mozilla.org">
+                    <img src="https://developer.mozilla.org/favicon.ico" alt="MDN" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📚</text></svg>'">
+                    <span class="bookmark-name">MDN</span>
+                </div>
+                <div class="bookmark-card glass-card" data-url="https://www.npmjs.com">
+                    <img src="https://www.npmjs.com/favicon.ico" alt="npm" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📦</text></svg>'">
+                    <span class="bookmark-name">npm</span>
+                </div>
+
+                <!-- 新闻与资讯 -->
+                <div class="bookmark-card glass-card" data-url="https://news.ycombinator.com">
+                    <img src="https://news.ycombinator.com/favicon.ico" alt="Hacker News" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>🔶</text></svg>'">
+                    <span class="bookmark-name">Hacker News</span>
+                </div>
+                <div class="bookmark-card glass-card" data-url="https://www.zhihu.com">
+                    <img src="https://www.zhihu.com/favicon.ico" alt="知乎" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>知</text></svg>'">
+                    <span class="bookmark-name">知乎</span>
+                </div>
+                <div class="bookmark-card glass-card" data-url="https://www.bilibili.com">
+                    <img src="https://www.bilibili.com/favicon.ico" alt="Bilibili" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📺</text></svg>'">
+                    <span class="bookmark-name">Bilibili</span>
+                </div>
+                <div class="bookmark-card glass-card" data-url="https://www.v2ex.com">
+                    <img src="https://www.v2ex.com/favicon.ico" alt="V2EX" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>V</text></svg>'">
+                    <span class="bookmark-name">V2EX</span>
+                </div>
+            </div>
+
+            <!-- 添加书签按钮 -->
+            <button class="add-bookmark-btn glass-card" id="addBookmarkBtn">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                <span>添加书签</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 添加书签弹窗 -->
+    <div class="modal" id="addBookmarkModal">
+        <div class="modal-content glass-card">
+            <h3>添加新书签</h3>
+            <form id="bookmarkForm">
+                <div class="form-group">
+                    <label for="bookmarkName">名称</label>
+                    <input type="text" id="bookmarkName" class="form-input" placeholder="输入网站名称" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookmarkUrl">网址</label>
+                    <input type="url" id="bookmarkUrl" class="form-input" placeholder="https://example.com" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">取消</button>
+                    <button type="submit" class="btn btn-primary">添加</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
