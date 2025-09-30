@@ -124,33 +124,6 @@ const config = {
             ]
         },
         {
-            id: 'design',
-            name: '设计资源',
-            icon: '🎨',
-            bookmarks: [
-                {
-                    name: 'Dribbble',
-                    url: 'https://dribbble.com',
-                    icon: 'https://cdn.dribbble.com/assets/favicon-b38525134603b9513174ec887944bde1a869eb6cd414f4d640ee48ab2a15a26b.ico'
-                },
-                {
-                    name: 'Behance',
-                    url: 'https://www.behance.net',
-                    icon: 'https://a5.behance.net/2cb1b01e76f2e371ef20b0e683f1c4c65e5e248f/img/site/favicon.ico'
-                },
-                {
-                    name: 'Figma',
-                    url: 'https://www.figma.com',
-                    icon: 'https://static.figma.com/app/icon/1/favicon.svg'
-                },
-                {
-                    name: 'Unsplash',
-                    url: 'https://unsplash.com',
-                    icon: 'https://unsplash.com/favicon-32x32.png'
-                }
-            ]
-        },
-        {
             id: 'tools',
             name: '实用工具',
             icon: '🔧',
@@ -181,9 +154,13 @@ const config = {
 
     // 主题配置（可选，用于未来扩展）
     theme: {
-        primaryColor: '#6b9bd1',
-        secondaryColor: '#8ab4d8',
-        accentColor: '#a8d5ba'
+        primaryColor: '#7D8E95',
+        secondaryColor: '#FFBB98',
+        accentColor: '#FFBB98',
+        bgStart: '#FBE0C3',
+        bgEnd: '#f5e5d3',
+        textPrimary: '#344648',
+        textSecondary: '#7D8E95'
     }
 };
 

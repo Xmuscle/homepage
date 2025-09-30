@@ -1,16 +1,16 @@
-/* 全局变量 - 舒适的护眼配色 */
+/* 全局变量 - 温暖舒适的配色 */
 :root {
-    --primary-color: #6b9bd1;
-    --secondary-color: #8ab4d8;
-    --accent-color: #a8d5ba;
-    --bg-start: #e8f4f8;
-    --bg-end: #f5f9fc;
-    --text-primary: #2c3e50;
-    --text-secondary: #546e7a;
-    --glass-bg: rgba(255, 255, 255, 0.25);
-    --glass-border: rgba(255, 255, 255, 0.4);
-    --shadow-light: rgba(0, 0, 0, 0.1);
-    --shadow-medium: rgba(0, 0, 0, 0.15);
+    --primary-color: #7D8E95;
+    --secondary-color: #FFBB98;
+    --accent-color: #FFBB98;
+    --bg-start: #FBE0C3;
+    --bg-end: #f5e5d3;
+    --text-primary: #344648;
+    --text-secondary: #7D8E95;
+    --glass-bg: rgba(255, 255, 255, 0.35);
+    --glass-border: rgba(255, 235, 215, 0.5);
+    --shadow-light: rgba(52, 70, 72, 0.08);
+    --shadow-medium: rgba(52, 70, 72, 0.12);
     --border-radius: 20px;
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -53,7 +53,7 @@ body {
 .blob1 {
     width: 500px;
     height: 500px;
-    background: linear-gradient(135deg, #6b9bd1 0%, #8ab4d8 100%);
+    background: linear-gradient(135deg, #FFBB98 0%, #FBE0C3 100%);
     top: -150px;
     left: -150px;
     animation-delay: 0s;
@@ -62,7 +62,7 @@ body {
 .blob2 {
     width: 400px;
     height: 400px;
-    background: linear-gradient(135deg, #a8d5ba 0%, #6b9bd1 100%);
+    background: linear-gradient(135deg, #7D8E95 0%, #FFBB98 100%);
     bottom: -100px;
     right: -100px;
     animation-delay: 5s;
@@ -71,7 +71,7 @@ body {
 .blob3 {
     width: 350px;
     height: 350px;
-    background: linear-gradient(135deg, #8ab4d8 0%, #a8d5ba 100%);
+    background: linear-gradient(135deg, #FBE0C3 0%, #7D8E95 100%);
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -123,7 +123,7 @@ body {
     font-size: 2.5rem;
     font-weight: 600;
     margin-bottom: 30px;
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary-color) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -160,8 +160,8 @@ body {
 
 .tab-btn.active {
     background: rgba(255, 255, 255, 0.5);
-    border-color: var(--primary-color);
-    color: var(--primary-color);
+    border-color: var(--secondary-color);
+    color: var(--text-primary);
 }
 
 .tab-btn svg {
@@ -182,8 +182,8 @@ body {
 }
 
 .search-box:focus-within {
-    border-color: var(--primary-color);
-    box-shadow: 0 4px 20px rgba(107, 155, 209, 0.2);
+    border-color: var(--secondary-color);
+    box-shadow: 0 4px 20px rgba(255, 187, 152, 0.3);
 }
 
 .search-icon {
@@ -213,7 +213,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
     border: none;
     border-radius: 12px;
     cursor: pointer;
@@ -224,7 +224,7 @@ body {
 
 .search-btn:hover {
     transform: scale(1.05);
-    box-shadow: 0 4px 12px rgba(107, 155, 209, 0.4);
+    box-shadow: 0 4px 12px rgba(255, 187, 152, 0.4);
 }
 
 .search-btn:active {
@@ -326,7 +326,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(107, 155, 209, 0.1) 0%, rgba(168, 213, 186, 0.1) 100%);
+    background: linear-gradient(135deg, rgba(255, 187, 152, 0.15) 0%, rgba(125, 142, 149, 0.1) 100%);
     opacity: 0;
     transition: var(--transition);
 }
@@ -378,8 +378,8 @@ body {
 }
 
 .add-bookmark-btn:hover {
-    border-color: var(--primary-color);
-    color: var(--primary-color);
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
     background: rgba(255, 255, 255, 0.25);
     transform: translateY(-2px);
 }
@@ -460,8 +460,8 @@ body {
 
 .form-input:focus {
     outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 4px 12px rgba(107, 155, 209, 0.2);
+    border-color: var(--secondary-color);
+    box-shadow: 0 4px 12px rgba(255, 187, 152, 0.3);
 }
 
 .form-actions {
@@ -482,13 +482,13 @@ body {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
     color: white;
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(107, 155, 209, 0.4);
+    box-shadow: 0 4px 12px rgba(255, 187, 152, 0.4);
 }
 
 .btn-secondary {
@@ -586,17 +586,17 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(107, 155, 209, 0.5);
+    background: rgba(125, 142, 149, 0.5);
     border-radius: 10px;
     transition: var(--transition);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(107, 155, 209, 0.7);
+    background: rgba(125, 142, 149, 0.7);
 }
 
 /* 选中文本颜色 */
 ::selection {
-    background: rgba(107, 155, 209, 0.3);
+    background: rgba(255, 187, 152, 0.4);
     color: var(--text-primary);
 }
