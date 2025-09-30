@@ -35,28 +35,40 @@ const config = {
                 {
                     name: 'YouTube',
                     url: 'https://www.youtube.com',
-                    icon: 'https://www.youtube.com/favicon.ico'
+                    icon: 'https://cdn-icons-png.flaticon.com/512/1384/1384060.png'
                 },
                 {
-                    name: 'Twitter',
-                    url: 'https://twitter.com',
-                    icon: 'https://abs.twimg.com/favicons/twitter.3.ico'
+                    name: 'X',
+                    url: 'https://X.com',
+                    icon: 'https://cdn-icons-png.flaticon.com/512/5968/5968830.png'
                 },
                 {
                     name: 'Reddit',
                     url: 'https://www.reddit.com',
-                    icon: 'https://www.redditstatic.com/desktop2x/img/favicon/favicon-32x32.png'
-                },
-                {
-                    name: 'Instagram',
-                    url: 'https://www.instagram.com',
-                    icon: 'https://www.instagram.com/static/images/ico/favicon-192.png/68d99ba29cc8.png'
+                    icon: 'https://cdn-icons-png.flaticon.com/512/15707/15707772.png'
                 },
                 {
                     name: 'Bilibili',
                     url: 'https://www.bilibili.com',
                     icon: 'https://www.bilibili.com/favicon.ico'
                 }
+            ]
+        },
+        {
+            id: 'mail',
+            name: '邮箱',
+            icon: '✉️',
+            bookmarks: [
+                {
+                    name: 'Gmail',
+                    url: 'https://mail.google.com',
+                    icon: 'https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico'
+                },
+                {
+                    name: 'Outlook',
+                    url: 'https://outlook.live.com/',
+                    icon: 'https://outlook.live.com/favicon.ico'
+                },
             ]
         },
         {
@@ -70,30 +82,10 @@ const config = {
                     icon: 'https://github.githubassets.com/favicons/favicon.svg'
                 },
                 {
-                    name: 'Stack Overflow',
-                    url: 'https://stackoverflow.com',
-                    icon: 'https://cdn.sstatic.net/Sites/stackoverflow/Img/favicon.ico'
+                    name: 'cloudflare',
+                    url: 'https://dash.cloudflare.com/',
+                    icon: 'https://cdn-icons-png.flaticon.com/512/5969/5969018.png'
                 },
-                {
-                    name: 'MDN',
-                    url: 'https://developer.mozilla.org',
-                    icon: 'https://developer.mozilla.org/favicon-48x48.cbbd161b.png'
-                },
-                {
-                    name: 'npm',
-                    url: 'https://www.npmjs.com',
-                    icon: 'https://static-production.npmjs.com/58a19602036db1daee0d7863c94673a4.png'
-                },
-                {
-                    name: 'CodePen',
-                    url: 'https://codepen.io',
-                    icon: 'https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico'
-                },
-                {
-                    name: 'JSFiddle',
-                    url: 'https://jsfiddle.net',
-                    icon: 'https://jsfiddle.net/img/favicon.png'
-                }
             ]
         },
         {
@@ -117,9 +109,9 @@ const config = {
                     icon: 'https://www.v2ex.com/static/icon-192.png'
                 },
                 {
-                    name: '少数派',
-                    url: 'https://sspai.com',
-                    icon: 'https://cdn.sspai.com/sspai/assets/img/favicon.ico'
+                    name: 'Linux.do',
+                    url: 'https://linux.do/',
+                    icon: 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/linuxdo.svg'
                 }
             ]
         },
@@ -134,19 +126,36 @@ const config = {
                     icon: 'https://cdn.oaistatic.com/assets/favicon-o20kmmos.svg'
                 },
                 {
-                    name: 'DeepL',
-                    url: 'https://www.deepl.com',
-                    icon: 'https://static.deepl.com/img/favicon/favicon_32.png'
+                    name: 'GitHub下载',
+                    url: 'https://github.808680.xyz/',
+                    icon: 'https://cdn-icons-png.flaticon.com/512/3502/3502477.png'
                 },
                 {
-                    name: 'Notion',
-                    url: 'https://www.notion.so',
-                    icon: 'https://www.notion.so/images/favicon.ico'
+                    name: '身份证水印',
+                    url: 'https://sfz.808680.xyz/',
+                    icon: 'https://cdn-icons-png.flaticon.com/512/4855/4855034.png'
+                }
+            ]
+        },
+        {
+            id: 'inter',
+            name: '内网',
+            icon: '🌐',
+            bookmarks: [
+                {
+                    name: '主路由',
+                    url: 'https://192.168.6.1/',
+                    icon: 'https://cdn-icons-png.flaticon.com/512/2876/2876838.png'
                 },
                 {
-                    name: 'Gmail',
-                    url: 'https://mail.google.com',
-                    icon: 'https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico'
+                    name: '旁路由',
+                    url: 'https://192.168.6.241/',
+                    icon: 'https://cdn-icons-png.flaticon.com/512/443/443784.png'
+                },
+                {
+                    name: 'DSM',
+                    url: 'https://192.168.6.242/',
+                    icon: 'https://cdn-icons-png.flaticon.com/128/10633/10633671.png'
                 }
             ]
         }
