@@ -54,8 +54,15 @@ tabBtns.forEach(btn => {
         btn.classList.add('active');
         currentEngine = btn.dataset.engine;
         searchInput.focus();
-        suggestionsDiv.classList.remove('show');
-        suggestionsDiv.innerHTML = '';
+        
+        // 如果搜索框有内容，自动获取新搜索引擎的建议
+        const query = searchInput.value.trim();
+        if (query) {
+            fetchSuggestions(query);
+        } else {
+            suggestionsDiv.classList.remove('show');
+            suggestionsDiv.innerHTML = '';
+        }
     });
 });
 
