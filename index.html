@@ -59,71 +59,8 @@
         </div>
 
         <!-- 常用网址 -->
-        <div class="bookmarks-section">
-            <h2 class="section-title">常用网址</h2>
-            <div class="bookmarks-grid" id="bookmarksGrid">
-                <!-- 社交媒体 -->
-                <div class="bookmark-card glass-card" data-url="https://www.youtube.com">
-                    <img src="https://www.youtube.com/favicon.ico" alt="YouTube" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>🎬</text></svg>'">
-                    <span class="bookmark-name">YouTube</span>
-                </div>
-                <div class="bookmark-card glass-card" data-url="https://twitter.com">
-                    <img src="https://twitter.com/favicon.ico" alt="Twitter" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>🐦</text></svg>'">
-                    <span class="bookmark-name">Twitter</span>
-                </div>
-                <div class="bookmark-card glass-card" data-url="https://www.reddit.com">
-                    <img src="https://www.reddit.com/favicon.ico" alt="Reddit" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📱</text></svg>'">
-                    <span class="bookmark-name">Reddit</span>
-                </div>
-                <div class="bookmark-card glass-card" data-url="https://www.instagram.com">
-                    <img src="https://www.instagram.com/favicon.ico" alt="Instagram" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📷</text></svg>'">
-                    <span class="bookmark-name">Instagram</span>
-                </div>
-
-                <!-- 开发工具 -->
-                <div class="bookmark-card glass-card" data-url="https://github.com">
-                    <img src="https://github.com/favicon.ico" alt="GitHub" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>💻</text></svg>'">
-                    <span class="bookmark-name">GitHub</span>
-                </div>
-                <div class="bookmark-card glass-card" data-url="https://stackoverflow.com">
-                    <img src="https://stackoverflow.com/favicon.ico" alt="Stack Overflow" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>💡</text></svg>'">
-                    <span class="bookmark-name">Stack Overflow</span>
-                </div>
-                <div class="bookmark-card glass-card" data-url="https://developer.mozilla.org">
-                    <img src="https://developer.mozilla.org/favicon.ico" alt="MDN" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📚</text></svg>'">
-                    <span class="bookmark-name">MDN</span>
-                </div>
-                <div class="bookmark-card glass-card" data-url="https://www.npmjs.com">
-                    <img src="https://www.npmjs.com/favicon.ico" alt="npm" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📦</text></svg>'">
-                    <span class="bookmark-name">npm</span>
-                </div>
-
-                <!-- 新闻与资讯 -->
-                <div class="bookmark-card glass-card" data-url="https://news.ycombinator.com">
-                    <img src="https://news.ycombinator.com/favicon.ico" alt="Hacker News" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>🔶</text></svg>'">
-                    <span class="bookmark-name">Hacker News</span>
-                </div>
-                <div class="bookmark-card glass-card" data-url="https://www.zhihu.com">
-                    <img src="https://www.zhihu.com/favicon.ico" alt="知乎" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>知</text></svg>'">
-                    <span class="bookmark-name">知乎</span>
-                </div>
-                <div class="bookmark-card glass-card" data-url="https://www.bilibili.com">
-                    <img src="https://www.bilibili.com/favicon.ico" alt="Bilibili" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📺</text></svg>'">
-                    <span class="bookmark-name">Bilibili</span>
-                </div>
-                <div class="bookmark-card glass-card" data-url="https://www.v2ex.com">
-                    <img src="https://www.v2ex.com/favicon.ico" alt="V2EX" class="bookmark-icon" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>V</text></svg>'">
-                    <span class="bookmark-name">V2EX</span>
-                </div>
-            </div>
-
-            <!-- 添加书签按钮 -->
-            <button class="add-bookmark-btn glass-card" id="addBookmarkBtn">
-                <svg viewBox="0 0 24 24" width="24" height="24">
-                    <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
-                </svg>
-                <span>添加书签</span>
-            </button>
+        <div class="bookmarks-section" id="bookmarksContainer">
+            <!-- 书签分类将由 JavaScript 动态生成 -->
         </div>
     </div>
 
@@ -148,6 +85,7 @@
         </div>
     </div>
 
+    <script src="config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

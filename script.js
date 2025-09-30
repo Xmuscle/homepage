@@ -1,35 +1,15 @@
-// 搜索引擎配置
-const searchEngines = {
-    google: {
-        name: 'Google',
-        searchUrl: 'https://www.google.com/search?q=',
-        suggestUrl: 'https://suggestqueries.google.com/complete/search?client=firefox&q=',
-        jsonp: true
-    },
-    bing: {
-        name: 'Bing',
-        searchUrl: 'https://www.bing.com/search?q=',
-        suggestUrl: 'https://api.bing.com/osjson.aspx?query=',
-        jsonp: true
-    },
-    baidu: {
-        name: '百度',
-        searchUrl: 'https://www.baidu.com/s?wd=',
-        suggestUrl: 'https://suggestion.baidu.com/su?wd=',
-        jsonp: true
-    }
-};
+// 从配置文件读取搜索引擎配置
+const searchEngines = config.searchEngines;
 
 // 当前选中的搜索引擎
-let currentEngine = 'google';
+let currentEngine = config.defaultSearchEngine || 'google';
 
 // DOM 元素
 const searchInput = document.getElementById('searchInput');
 const searchBtn = document.getElementById('searchBtn');
 const suggestionsDiv = document.getElementById('suggestions');
 const tabBtns = document.querySelectorAll('.tab-btn');
-const bookmarksGrid = document.getElementById('bookmarksGrid');
-const addBookmarkBtn = document.getElementById('addBookmarkBtn');
+const bookmarksContainer = document.getElementById('bookmarksContainer');
 const modal = document.getElementById('addBookmarkModal');
 const bookmarkForm = document.getElementById('bookmarkForm');
 const cancelBtn = document.getElementById('cancelBtn');
@@ -268,51 +248,103 @@ document.addEventListener('click', (e) => {
 });
 
 // 书签管理
-let bookmarks = [];
+let customBookmarks = {};
 
-// 加载书签
-function loadBookmarks() {
-    const savedBookmarks = localStorage.getItem('customBookmarks');
-    if (savedBookmarks) {
-        bookmarks = JSON.parse(savedBookmarks);
-        renderCustomBookmarks();
-    }
-}
-
-// 保存书签
-function saveBookmarks() {
-    localStorage.setItem('customBookmarks', JSON.stringify(bookmarks));
-}
-
-// 渲染自定义书签
-function renderCustomBookmarks() {
-    // 移除之前添加的自定义书签
-    const customBookmarks = bookmarksGrid.querySelectorAll('.bookmark-card[data-custom="true"]');
-    customBookmarks.forEach(bookmark => bookmark.remove());
-
-    // 添加新的自定义书签
-    bookmarks.forEach((bookmark, index) => {
-        const card = createBookmarkCard(bookmark.name, bookmark.url, true, index);
-        bookmarksGrid.appendChild(card);
+// 初始化书签分类
+function initBookmarks() {
+    bookmarksContainer.innerHTML = '';
+    
+    // 从配置文件读取分类
+    config.bookmarkCategories.forEach(category => {
+        renderCategory(category);
     });
 }
 
+// 渲染书签分类
+function renderCategory(category) {
+    const categorySection = document.createElement('div');
+    categorySection.className = 'category-section';
+    categorySection.innerHTML = `
+        <div class="category-header">
+            <span class="category-icon">${category.icon}</span>
+            <h2 class="section-title">${category.name}</h2>
+        </div>
+        <div class="bookmarks-grid" data-category="${category.id}"></div>
+    `;
+    
+    bookmarksContainer.appendChild(categorySection);
+    
+    const grid = categorySection.querySelector('.bookmarks-grid');
+    
+    // 渲染预设书签
+    category.bookmarks.forEach(bookmark => {
+        const card = createBookmarkCard(bookmark.name, bookmark.url, bookmark.icon, false);
+        grid.appendChild(card);
+    });
+    
+    // 渲染自定义书签
+    if (customBookmarks[category.id]) {
+        customBookmarks[category.id].forEach((bookmark, index) => {
+            const card = createBookmarkCard(bookmark.name, bookmark.url, bookmark.icon, true, category.id, index);
+            grid.appendChild(card);
+        });
+    }
+    
+    // 添加"添加书签"按钮
+    const addBtn = createAddBookmarkButton(category.id, category.name);
+    grid.appendChild(addBtn);
+}
+
+// 加载自定义书签
+function loadCustomBookmarks() {
+    const saved = localStorage.getItem('customBookmarks');
+    if (saved) {
+        customBookmarks = JSON.parse(saved);
+    }
+}
+
+// 保存自定义书签
+function saveCustomBookmarks() {
+    localStorage.setItem('customBookmarks', JSON.stringify(customBookmarks));
+}
+
 // 创建书签卡片
-function createBookmarkCard(name, url, isCustom = false, index = -1) {
+function createBookmarkCard(name, url, icon, isCustom = false, categoryId = null, index = -1) {
     const card = document.createElement('div');
     card.className = 'bookmark-card glass-card';
     card.dataset.url = url;
+    
     if (isCustom) {
         card.dataset.custom = 'true';
+        card.dataset.category = categoryId;
         card.dataset.index = index;
     }
 
-    // 获取网站图标
-    const favicon = getFaviconUrl(url);
+    // 使用自定义图标或网站图标
+    let iconHtml;
+    if (icon) {
+        // 判断是 Emoji 还是 URL
+        if (icon.startsWith('http://') || icon.startsWith('https://')) {
+            // URL 形式的图标
+            iconHtml = `<img src="${icon}" alt="${name}" class="bookmark-icon" 
+                         onerror="this.src='${getFaviconUrl(url)}'">`;
+        } else if (icon.length <= 2) {
+            // Emoji 图标
+            iconHtml = `<div class="bookmark-icon bookmark-emoji">${icon}</div>`;
+        } else {
+            // 其他情况，使用文本或自动获取
+            iconHtml = `<img src="${getFaviconUrl(url)}" alt="${name}" class="bookmark-icon" 
+                         onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 100 100\\'><text y=\\'.9em\\' font-size=\\'90\\'>🔖</text></svg>'">`;
+        }
+    } else {
+        // 没有指定图标，自动获取网站图标
+        const favicon = getFaviconUrl(url);
+        iconHtml = `<img src="${favicon}" alt="${name}" class="bookmark-icon" 
+                     onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 100 100\\'><text y=\\'.9em\\' font-size=\\'90\\'>🔖</text></svg>'">`;
+    }
 
     card.innerHTML = `
-        <img src="${favicon}" alt="${name}" class="bookmark-icon" 
-             onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 100 100\\'><text y=\\'.9em\\' font-size=\\'90\\'>🔖</text></svg>'">
+        ${iconHtml}
         <span class="bookmark-name">${name}</span>
         ${isCustom ? '<button class="delete-bookmark-btn" aria-label="删除">×</button>' : ''}
     `;
@@ -327,7 +359,7 @@ function createBookmarkCard(name, url, isCustom = false, index = -1) {
         const deleteBtn = card.querySelector('.delete-bookmark-btn');
         deleteBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            deleteBookmark(index);
+            deleteCustomBookmark(categoryId, index);
         });
     }
 
@@ -344,30 +376,47 @@ function getFaviconUrl(url) {
     }
 }
 
-// 删除书签
-function deleteBookmark(index) {
-    if (confirm('确定要删除这个书签吗？')) {
-        bookmarks.splice(index, 1);
-        saveBookmarks();
-        renderCustomBookmarks();
-    }
+// 创建"添加书签"按钮
+function createAddBookmarkButton(categoryId, categoryName) {
+    const btn = document.createElement('button');
+    btn.className = 'add-bookmark-btn glass-card';
+    btn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+        </svg>
+    `;
+    
+    btn.addEventListener('click', () => {
+        showAddBookmarkModal(categoryId, categoryName);
+    });
+    
+    return btn;
 }
 
-// 默认书签点击事件
-document.querySelectorAll('.bookmark-card:not([data-custom="true"])').forEach(card => {
-    card.addEventListener('click', () => {
-        const url = card.dataset.url;
-        if (url) {
-            window.open(url, '_blank');
-        }
-    });
-});
-
-// 添加书签按钮
-addBookmarkBtn.addEventListener('click', () => {
+// 显示添加书签对话框
+function showAddBookmarkModal(categoryId, categoryName) {
+    // 设置当前分类
+    modal.dataset.category = categoryId;
+    
+    // 更新对话框标题
+    const modalTitle = modal.querySelector('h3');
+    modalTitle.textContent = `添加书签到"${categoryName}"`;
+    
     modal.classList.add('show');
     document.getElementById('bookmarkName').focus();
-});
+}
+
+// 删除自定义书签
+function deleteCustomBookmark(categoryId, index) {
+    if (confirm('确定要删除这个书签吗？')) {
+        customBookmarks[categoryId].splice(index, 1);
+        if (customBookmarks[categoryId].length === 0) {
+            delete customBookmarks[categoryId];
+        }
+        saveCustomBookmarks();
+        initBookmarks();
+    }
+}
 
 // 取消按钮
 cancelBtn.addEventListener('click', () => {
@@ -389,17 +438,29 @@ bookmarkForm.addEventListener('submit', (e) => {
     
     const name = document.getElementById('bookmarkName').value.trim();
     const url = document.getElementById('bookmarkUrl').value.trim();
+    const categoryId = modal.dataset.category;
 
-    if (name && url) {
+    if (name && url && categoryId) {
         // 确保URL有协议
         let formattedUrl = url;
         if (!url.startsWith('http://') && !url.startsWith('https://')) {
             formattedUrl = 'https://' + url;
         }
 
-        bookmarks.push({ name, url: formattedUrl });
-        saveBookmarks();
-        renderCustomBookmarks();
+        // 初始化分类数组（如果不存在）
+        if (!customBookmarks[categoryId]) {
+            customBookmarks[categoryId] = [];
+        }
+
+        // 添加书签（默认使用网站图标）
+        customBookmarks[categoryId].push({ 
+            name, 
+            url: formattedUrl,
+            icon: null // 将自动获取 favicon
+        });
+        
+        saveCustomBookmarks();
+        initBookmarks();
         
         modal.classList.remove('show');
         bookmarkForm.reset();
@@ -450,7 +511,8 @@ style.textContent = `
 document.head.appendChild(style);
 
 // 初始化
-loadBookmarks();
+loadCustomBookmarks();
+initBookmarks();
 
 // 页面加载时聚焦搜索框
 window.addEventListener('load', () => {
@@ -464,11 +526,5 @@ document.addEventListener('keydown', (e) => {
         e.preventDefault();
         searchInput.focus();
         searchInput.select();
-    }
-
-    // Ctrl/Cmd + B 打开添加书签
-    if ((e.ctrlKey || e.metaKey) && e.key === 'b') {
-        e.preventDefault();
-        addBookmarkBtn.click();
     }
 });
